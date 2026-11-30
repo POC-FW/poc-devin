@@ -1,0 +1,4 @@
+{
+  "roles": ["CALLER", "RECEIVER", "DATABASE", "E2E"],
+  "type": "API"
+}
