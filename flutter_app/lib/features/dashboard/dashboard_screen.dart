@@ -26,6 +26,11 @@ class DashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             AppButtonLabel(
+              label: 'User management',
+              onPressed: () => context.push('/users'),
+            ),
+            const SizedBox(height: 8),
+            AppButtonLabel(
               label: 'Back to sign in',
               onPressed: () => context.go('/login'),
             ),

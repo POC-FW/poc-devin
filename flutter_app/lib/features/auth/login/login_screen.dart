@@ -253,14 +253,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget _signInOptions({required bool enabled}) {
     return Row(
       children: [
-        InkWell(
-          onTap: enabled
-              ? () => setState(() => _keepSignedIn = !_keepSignedIn)
-              : null,
-          borderRadius: BorderRadius.circular(AppColors.radius),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
+        Expanded(
+          child: InkWell(
+            onTap: enabled
+                ? () => setState(() => _keepSignedIn = !_keepSignedIn)
+                : null,
+            borderRadius: BorderRadius.circular(AppColors.radius),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
               children: [
                 Container(
                   width: 24,
@@ -283,19 +284,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       : null,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  'Keep me signed in',
-                  style: AppTextStyles.label.copyWith(
-                    color: enabled
-                        ? AppColors.textPrimary
-                        : AppColors.textSecondary,
+                Flexible(
+                  child: Text(
+                    'Keep me signed in',
+                    style: AppTextStyles.label.copyWith(
+                      color: enabled
+                          ? AppColors.textPrimary
+                          : AppColors.textSecondary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
+              ),
             ),
           ),
         ),
-        const Spacer(),
         InkWell(
           onTap: enabled
               ? () => setState(() => _obscurePassword = !_obscurePassword)

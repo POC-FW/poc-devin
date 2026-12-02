@@ -6,6 +6,9 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/login/login_screen.dart';
 import 'features/auth/forgot_password/forgot_password_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
+import 'features/user_management/presentation/user_detail_screen.dart';
+import 'features/user_management/presentation/user_form_screen.dart';
+import 'features/user_management/presentation/users_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -19,6 +22,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/dashboard',
         builder: (context, state) => const DashboardScreen(),
+      ),
+      GoRoute(
+        path: '/users',
+        builder: (context, state) => const UsersScreen(),
+      ),
+      GoRoute(
+        path: '/users/new',
+        builder: (context, state) => const UserFormScreen(),
+      ),
+      GoRoute(
+        path: '/users/:id',
+        builder: (context, state) =>
+            UserDetailScreen(userId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/users/:id/edit',
+        builder: (context, state) =>
+            UserFormScreen(userId: state.pathParameters['id']),
       ),
     ],
   );
