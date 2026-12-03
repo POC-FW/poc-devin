@@ -1,0 +1,125 @@
+{
+  "description": "EA (Enterprise Architecture) and OPS priority ranking for a curated subset of checklist items, as selected by the EA/Ops teams in 'IT Assessment template.xlsx' (sheet 'Checklist Items'). Items not listed here were not part of that curated subset. 'finalVerdict' is NOT stored here — it is computed at scan/report time from focus_verdict + eaPriority + opsPriority: Do First when opsPriority is Required, OR when focus_verdict is P0 and eaPriority is P0; Optional otherwise.",
+  "items": {
+    "E2E-001": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-002": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-003": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-004": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-009": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-010": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-011": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "E2E-012": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "E2E-013": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "E2E-014": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "CALLER-002": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-003": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-004": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-005": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-006": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-007": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-008": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "CALLER-009": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "CALLER-011": {
+      "eaPriority": "P0",
+      "opsPriority": "Required"
+    },
+    "CALLER-012": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-013": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-014": {
+      "eaPriority": "P0",
+      "opsPriority": "Required"
+    },
+    "CALLER-015": {
+      "eaPriority": "P0",
+      "opsPriority": null
+    },
+    "CALLER-016": {
+      "eaPriority": "P0",
+      "opsPriority": "Required"
+    },
+    "CALLER-019": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "CALLER-021": {
+      "eaPriority": "P0",
+      "opsPriority": "Required"
+    },
+    "CALLER-022": {
+      "eaPriority": "P0",
+      "opsPriority": "Required"
+    },
+    "RECEIVER-007": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "DB-006": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    },
+    "DB-007": {
+      "eaPriority": "P1",
+      "opsPriority": null
+    }
+  }
+}
