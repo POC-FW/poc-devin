@@ -1,0 +1,31 @@
+<header class="site-header">
+  <h2>Java 8 + Facelets</h2>
+</header>
+
+<main>
+  <form class="greet-form" (ngSubmit)="store.greet()">
+    <label for="name">Your name: </label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      [ngModel]="store.name()"
+      (ngModelChange)="store.name.set($event)"
+    />
+    <button type="submit">Greet</button>
+    @if (store.message(); as message) {
+      <p class="message">{{ message }}</p>
+    }
+  </form>
+
+  <h3>Built with</h3>
+  <ul>
+    @for (tech of store.technologies; track tech) {
+      <li>{{ tech }}</li>
+    }
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <small>Facelets example &#169; 2026</small>
+</footer>

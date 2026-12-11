@@ -1,0 +1,38 @@
+// Styles migrated from WEB-INF/templates/layout.xhtml + index.xhtml.
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.site-header,
+.site-footer {
+  background: #2c3e50;
+  color: #fff;
+  padding: 12px 24px;
+}
+
+.site-header h2 {
+  margin: 0;
+}
+
+main {
+  padding: 24px;
+}
+
+.greet-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.greet-form button {
+  cursor: pointer;
+}
+
+.message {
+  color: #27ae60;
+  font-weight: bold;
+  margin-top: 12px;
+  flex-basis: 100%;
+}

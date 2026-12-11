@@ -1,18 +1,11 @@
-@use 'styles/tokens';
+/* Global styles migrated from WEB-INF/templates/layout.xhtml */
 
 html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--color-white);
-  color: var(--color-text-primary);
-}
-
-* {
-  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
