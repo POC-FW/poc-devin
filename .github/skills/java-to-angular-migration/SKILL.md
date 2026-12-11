@@ -56,27 +56,47 @@ Inspect the project and identify:
 
 ### 2. Design
 
-Choose a feature-first layout:
+Use the Angular best-practice feature-first layout:
 
 ```text
 src/
   app/
-    app.component.ts / app.routes.ts
-    core/
-      theme/            # design tokens (colors, text styles, _tokens.scss)
-      services/         # shared services (auth, http, storage)
-      models/           # shared interfaces/DTOs
+    app.config.ts            # providers (router, http, service boundaries)
+    app.routes.ts            # top-level lazy routes only
+    app.ts / app.html / app.scss / app.spec.ts
+    core/                    # app-wide singletons — import once via providers
+      services/              # auth, session, http helpers
+      models/                # shared interfaces/DTOs
+      interceptors/          # HTTP interceptors (auth headers, errors)
+      guards/                # route guards
+    shared/                  # reusable UI used by 2+ features
+      components/            # presentational/dumb components
+      pipes/ directives/
     features/<feature>/
-      <feature>.routes.ts
-      <feature>.component.ts/.html/.scss
-      <feature>.service.ts       # API client + repository boundary
-      <feature>.store.ts         # signal-based state (or RxJS store)
-      components/                # feature-level presentational components
-      models/
-```\n
-Extract design tokens from the source of truth (Figma variables, existing
-CSS, or JSF style classes) into `core/theme` — never hardcode raw values in
-templates.
+      <feature>.routes.ts    # child routes when the feature has sub-pages
+      pages/<page>/          # routed screen components
+        <page>.component.ts/.html/.scss
+      components/            # feature-internal presentational components
+      services/              # API clients + repository boundaries
+      store/                 # signal-based state (or RxJS store)
+      models/                # feature-local interfaces/DTOs
+```
+
+Rules of thumb:
+
+- `core/` = singletons provided once at root; `shared/` = dumb reusable UI;
+  everything else lives inside its `features/<feature>/` folder and is
+  lazy-loaded via `loadComponent`/`loadChildren` in `app.routes.ts`.
+- File suffixes: `*.component.ts`, `*.service.ts`, `*.store.ts`,
+  `*.guard.ts`, `*.interceptor.ts`, `*.pipe.ts`, `*.directive.ts`,
+  `*.model.ts`, `*.routes.ts` — colocate `.html`/`.scss` next to the
+  `.component.ts` (or use inline templates for tiny components).
+- Page components stay thin: template + wiring; logic lives in
+  `store/`/`services/`. Extract sub-components into `components/` instead
+  of growing a page past ~300 lines.
+- Design tokens (colors, spacing, radii, type) go in `src/styles/` as SCSS
+  custom properties + typography classes — never hardcode raw values in
+  component styles.
 
 State management: prefer Angular Signals. Reproduce every designed state
 (ready, validation, loading, error, success) as an explicit `phase` signal
