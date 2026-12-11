@@ -1,0 +1,74 @@
+<div class="page">
+  <div class="content">
+    @switch (phase()) {
+      @case ('loading') {
+        <div class="card state-card">
+          <div class="spinner"></div>
+        </div>
+      }
+      @case ('error') {
+        <div class="state-msg t-body">Could not load user.</div>
+      }
+      @case ('not-found') {
+        <div class="state-msg t-body">User not found.</div>
+      }
+      @default {
+        @if (user(); as u) {
+          <div class="card identity">
+            <app-user-avatar [user]="u" [size]="64" />
+            <div class="identity-meta">
+              <h1 class="t-heading-2">{{ u.name }}</h1>
+              <p class="t-body email">{{ u.email }}</p>
+              <div class="chips">
+                <app-status-badge [status]="u.status" />
+                <span class="role-chip t-caption">{{ u.role }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card profile">
+            <h2 class="t-heading-3">Profile</h2>
+            <div class="info-row">
+              <span class="t-caption info-label">Role</span>
+              <span class="t-body">{{ u.role }}</span>
+            </div>
+            <div class="info-row">
+              <span class="t-caption info-label">Department</span>
+              <span class="t-body">{{ u.department ?? '—' }}</span>
+            </div>
+            <div class="info-row">
+              <span class="t-caption info-label">Status</span>
+              <span class="t-body">{{ u.status }}</span>
+            </div>
+            <div class="info-row">
+              <span class="t-caption info-label">Last active</span>
+              <span class="t-body">{{ u.lastActive ?? '—' }}</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="outline-btn" (click)="editUser()">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M13.5 3.5l3 3L7 16H4v-3L13.5 3.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              Edit user
+            </button>
+            <button type="button" class="outline-btn danger" (click)="askDelete()">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M3 5h14M8 5V3.5h4V5M5.5 5l.8 11h7.4l.8-11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Delete
+            </button>
+          </div>
+
+          <app-confirm-delete-dialog
+            [visible]="showDeleteDialog()"
+            [message]="'This will permanently remove ' + u.name + ' (' + u.email + ') from the workspace. This action cannot be undone.'"
+            (confirmed)="confirmDelete()"
+            (cancel)="cancelDelete()"
+          />
+        }
+      }
+    }
+  </div>
+</div>

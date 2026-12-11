@@ -1,0 +1,97 @@
+// Design tokens extracted from Figma "01. Design System" (node 3:12)
+// and "02. Authentication" (node 17:73) — mirrors flutter_app AppColors/AppTextStyles.
+
+:root {
+  // Brand / action
+  --color-action-default: #245cda;
+  --color-action-hover: #1d4bb5;
+  --color-action-pressed: #193d8e;
+  --color-action-subtle: #eff5ff;
+  --color-action-focus: #dbeafe;
+
+  // Neutrals
+  --color-white: #ffffff;
+  --color-neutral-subtle: #eef2f6;
+  --color-border-default: #d8e0eb;
+  --color-border-strong: #8b9ab0;
+  --color-text-secondary: #52627a;
+  --color-text-primary: #142238;
+  --color-editorial-panel: #142238; // neutral/950
+  --color-canvas: #f7f9fc; // surface/canvas
+
+  // Feedback
+  --color-danger: #b52a36;
+  --color-danger-subtle: #fff0f0;
+  --color-success: #176a45;
+  --color-success-subtle: #eaf7f0;
+
+  // Radius / spacing (8px grid)
+  --radius: 8px;
+  --radius-lg: 16px;
+}
+
+// Typography — Inter, mirrors AppTextStyles.
+.t-display {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.t-heading-1 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.t-heading-2 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.t-heading-3 {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.t-body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+.t-body-strong {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.t-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.t-caption {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+.t-overline {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-action-default);
+}

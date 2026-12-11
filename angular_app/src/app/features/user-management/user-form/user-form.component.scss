@@ -1,0 +1,136 @@
+.page {
+  min-height: 100%;
+  background: var(--color-canvas);
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 560px;
+}
+
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field + .field {
+  margin-top: 16px;
+}
+
+.field .t-label {
+  margin-bottom: 8px;
+}
+
+.entry {
+  height: 48px;
+  padding: 0 16px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.entry:focus {
+  border-color: var(--color-action-default);
+}
+
+.entry.invalid {
+  border-color: var(--color-danger);
+}
+
+select.entry {
+  appearance: none;
+  cursor: pointer;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: var(--color-danger);
+}
+
+.submit-btn {
+  margin-top: 24px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-action-default);
+  color: var(--color-white);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--color-action-hover);
+}
+
+.submit-btn:disabled {
+  background: var(--color-neutral-subtle);
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+
+.cancel-btn {
+  margin-top: 8px;
+  height: 40px;
+  border: none;
+  background: none;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.state-card {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.state-msg {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 48px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border-default);
+  border-top-color: var(--color-action-default);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

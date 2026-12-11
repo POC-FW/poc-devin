@@ -1,0 +1,137 @@
+<app-auth-scaffold [editorial]="editorial">
+  <div class="form">
+    @switch (phase) {
+      @case ('success') {
+        <div class="heading">
+          <span class="t-overline">WORKSPACE ACCOUNT</span>
+          <h1 class="t-heading-1">You’re signed in.</h1>
+          <p class="t-body subtitle">Your workspace is ready when you are.</p>
+        </div>
+        <app-alert-banner
+          tone="success"
+          title="Sign-in complete"
+          [body]="'You’re signed in as ' + email.trim() + '.'"
+        />
+        <app-button label="Continue to dashboard" (pressed)="goDashboard()" />
+        <app-button
+          label="Use a different account"
+          variant="ghost"
+          (pressed)="useDifferentAccount()"
+        />
+      }
+      @case ('submitting') {
+        <div class="heading">
+          <span class="t-overline">WORKSPACE ACCOUNT</span>
+          <h1 class="t-heading-1">Welcome back</h1>
+          <p class="t-body subtitle">Sign in to your workspace.</p>
+        </div>
+        <app-text-field
+          label="Email address"
+          helper="Use your work email."
+          type="email"
+          [value]="email"
+          [disabled]="true"
+        />
+        <app-text-field
+          label="Password"
+          [value]="password"
+          type="password"
+          [disabled]="true"
+        />
+        <div class="options disabled">
+          <span class="keep-static">
+            <span class="checkbox"></span>
+            <span class="t-label keep-label">Keep me signed in</span>
+          </span>
+          <span class="show-toggle static">Show</span>
+        </div>
+        <app-button label="Signing in…" [enabled]="false" [disabled]="true" />
+        <app-indeterminate-progress />
+        <p class="t-caption">Signing in securely. Please wait.</p>
+        <p class="t-caption">Need access? Contact your administrator.</p>
+      }
+      @case ('error') {
+        <div class="heading">
+          <span class="t-overline">WORKSPACE ACCOUNT</span>
+          <h1 class="t-heading-1">Welcome back</h1>
+          <p class="t-body subtitle">Sign in to your workspace.</p>
+        </div>
+        <app-alert-banner
+          tone="danger"
+          title="We couldn’t sign you in"
+          body="Check your email and password, then try again."
+        />
+        <app-text-field
+          label="Email address"
+          helper="Use your work email."
+          type="email"
+          autocomplete="email"
+          [value]="email"
+          (valueChange)="email = $event; clearFieldErrors()"
+          (submitted)="submit()"
+        />
+        <app-text-field
+          label="Password"
+          [value]="password"
+          [type]="passwordType"
+          [errorText]="store.state().passwordError"
+          (valueChange)="password = $event; clearFieldErrors()"
+          (submitted)="submit()"
+        />
+        <ng-container *ngTemplateOutlet="optionsRow" />
+        <app-button label="Try again" (pressed)="submit()" />
+        <app-button label="Forgot password?" variant="ghost" (pressed)="goForgotPassword()" />
+        <p class="t-caption">Need access? Contact your administrator.</p>
+      }
+      @default {
+        <div class="heading">
+          <span class="t-overline">WORKSPACE ACCOUNT</span>
+          <h1 class="t-heading-1">Welcome back</h1>
+          <p class="t-body subtitle">Sign in to your workspace.</p>
+        </div>
+        <app-text-field
+          label="Email address"
+          hint="you@company.com"
+          helper="Use your work email."
+          type="email"
+          autocomplete="email"
+          [value]="email"
+          [errorText]="store.state().emailError"
+          (valueChange)="email = $event; clearFieldErrors()"
+          (submitted)="submit()"
+        />
+        <app-text-field
+          label="Password"
+          hint="Enter your password"
+          [value]="password"
+          [type]="passwordType"
+          [errorText]="store.state().passwordError"
+          (valueChange)="password = $event; clearFieldErrors()"
+          (submitted)="submit()"
+        />
+        <ng-container *ngTemplateOutlet="optionsRow" />
+        <app-button label="Sign in" (pressed)="submit()" />
+        <app-button label="Forgot password?" variant="ghost" (pressed)="goForgotPassword()" />
+        <p class="t-caption">Need access? Contact your administrator.</p>
+      }
+    }
+  </div>
+</app-auth-scaffold>
+
+<ng-template #optionsRow>
+  <div class="options">
+    <button type="button" class="keep" (click)="keepSignedIn = !keepSignedIn">
+      <span class="checkbox" [class.checked]="keepSignedIn">
+        @if (keepSignedIn) {
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
+            <path d="M3 8.5L6.5 12L13 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        }
+      </span>
+      <span class="t-label keep-label">Keep me signed in</span>
+    </button>
+    <button type="button" class="show-toggle" (click)="togglePassword()">
+      {{ passwordType === 'password' ? 'Show' : 'Hide' }}
+    </button>
+  </div>
+</ng-template>

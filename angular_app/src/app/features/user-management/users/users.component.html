@@ -1,0 +1,211 @@
+<div class="page">
+  <header class="page-header">
+    <div class="page-heading">
+      <h1 class="t-heading-1">User management</h1>
+      <p class="t-body subtitle">Manage workspace members, roles and access.</p>
+    </div>
+    <button type="button" class="add-user" (click)="addUser()">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Add user
+    </button>
+  </header>
+
+  <div class="toolbar card">
+    @if (isDesktop()) {
+      <div class="toolbar-row">
+        <div class="search grow-3">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            placeholder="Search by name or email"
+            [ngModel]="query"
+            (ngModelChange)="query = $event; onQueryInput($event)"
+          />
+        </div>
+        <select class="filter" [ngModel]="state.roleFilter" (ngModelChange)="store.setRoleFilter($event)">
+          @for (r of roles; track r) {
+            <option [value]="r">{{ r }}</option>
+          }
+        </select>
+        <select class="filter" [ngModel]="state.statusFilter" (ngModelChange)="store.setStatusFilter($event)">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+        <select class="filter" [ngModel]="state.departmentFilter" (ngModelChange)="store.setDepartmentFilter($event)">
+          @for (d of departments; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+        <button
+          type="button"
+          class="sort-btn"
+          [title]="state.sortNameAsc ? 'Sort Z–A' : 'Sort A–Z'"
+          (click)="store.toggleSort()"
+        >
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            @if (state.sortNameAsc) {
+              <path d="M5 12l5 5 5-5M5 8l5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            } @else {
+              <path d="M5 8l5-5 5 5M5 12l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            }
+          </svg>
+        </button>
+      </div>
+    } @else {
+      <div class="toolbar-col">
+        <div class="search">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            placeholder="Search by name or email"
+            [ngModel]="query"
+            (ngModelChange)="query = $event; onQueryInput($event)"
+          />
+        </div>
+        <div class="filters-row">
+          <select class="filter" [ngModel]="state.roleFilter" (ngModelChange)="store.setRoleFilter($event)">
+            @for (r of roles; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+          <select class="filter" [ngModel]="state.statusFilter" (ngModelChange)="store.setStatusFilter($event)">
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+          <select class="filter" [ngModel]="state.departmentFilter" (ngModelChange)="store.setDepartmentFilter($event)">
+            @for (d of departments; track d) {
+              <option [value]="d">{{ d }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    }
+  </div>
+
+  @switch (state.phase) {
+    @case ('loading') {
+      <div class="card loading-card">
+        <div class="spinner"></div>
+      </div>
+    }
+    @case ('error') {
+      <div class="card status-card">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 7v6M12 16h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h2 class="t-heading-3">Could not load users</h2>
+        <p class="t-body muted">Something went wrong. Please try again.</p>
+        <button type="button" class="primary-btn" (click)="store.load()">Retry</button>
+      </div>
+    }
+    @case ('empty') {
+      <div class="card status-card">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 8v6M13 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h2 class="t-heading-3">No users yet</h2>
+        <p class="t-body muted">Invite your first team member to get started.</p>
+      </div>
+    }
+    @default {
+      @if (store.filtered().length === 0) {
+        <div class="card status-card">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16.5 16.5L21 21M8.5 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <h2 class="t-heading-3">No matching users</h2>
+          <p class="t-body muted">Try adjusting your search or filters.</p>
+        </div>
+      } @else {
+        @if (isDesktop()) {
+          <div class="card table-card">
+            <div class="table-head">
+              <span class="head-cell flex-3">User</span>
+              <span class="head-cell flex-2">Role</span>
+              <span class="head-cell flex-2">Department</span>
+              <span class="head-cell flex-2">Status</span>
+              <span class="head-cell flex-2">Last active</span>
+              <span class="head-cell actions-col"></span>
+            </div>
+            @for (user of store.pageUsers(); track trackById($index, user)) {
+              <button type="button" class="table-row" (click)="openUser(user)">
+                <span class="cell flex-3 user-cell">
+                  <app-user-avatar [user]="user" [size]="36" />
+                  <span class="user-meta">
+                    <span class="t-label">{{ user.name }}</span>
+                    <span class="t-caption">{{ user.email }}</span>
+                  </span>
+                </span>
+                <span class="cell flex-2 t-label">{{ user.role }}</span>
+                <span class="cell flex-2 t-label">{{ user.department ?? '—' }}</span>
+                <span class="cell flex-2"><app-status-badge [status]="user.status" /></span>
+                <span class="cell flex-2 t-caption">{{ user.lastActive ?? '—' }}</span>
+                <span class="cell actions-col">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+                    <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="cards">
+            @for (user of store.pageUsers(); track trackById($index, user)) {
+              <button type="button" class="card user-card" (click)="openUser(user)">
+                <app-user-avatar [user]="user" />
+                <span class="user-meta">
+                  <span class="t-label">{{ user.name }}</span>
+                  <span class="t-caption">{{ user.email }}</span>
+                  <span class="card-meta">
+                    <app-status-badge [status]="user.status" />
+                    <span class="t-caption">{{ user.role }} · {{ user.department ?? '—' }}</span>
+                  </span>
+                </span>
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" class="chevron">
+                  <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            }
+          </div>
+        }
+
+        <div class="card pagination">
+          <span class="t-caption">
+            Page {{ state.page + 1 }} of {{ store.totalPages() }} · {{ store.pageCount() }} users
+          </span>
+          <span class="pager">
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="state.page === 0"
+              (click)="store.previousPage()"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              class="page-btn"
+              [disabled]="state.page >= store.totalPages() - 1"
+              (click)="store.nextPage()"
+            >
+              Next
+            </button>
+          </span>
+        </div>
+      }
+    }
+  }
+</div>
