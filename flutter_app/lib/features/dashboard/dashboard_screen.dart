@@ -716,6 +716,8 @@ class _OverviewContent extends StatelessWidget {
           children: const [
             _OverviewHeader(),
             SizedBox(height: 24),
+            _CounterButton(),
+            SizedBox(height: 24),
             _SummaryCards(),
             SizedBox(height: 24),
             _AnalyticsRow(),
@@ -824,6 +826,61 @@ class _HeaderButton extends StatelessWidget {
           textStyle: AppTextStyles.label,
         ),
         child: Text(label),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Feature counter button (count starts at 0, tap to increment)
+// ---------------------------------------------------------------------------
+
+class _CounterButton extends StatefulWidget {
+  const _CounterButton();
+
+  @override
+  State<_CounterButton> createState() => _CounterButtonState();
+}
+
+class _CounterButtonState extends State<_CounterButton> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(AppColors.radius),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppColors.radius),
+        onTap: () => setState(() => _count++),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppColors.radius),
+            border: Border.all(color: AppColors.borderStrong),
+          ),
+          child: Row(
+            children: [
+              Text('Feature button', style: AppTextStyles.label),
+              const Spacer(),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.actionDefault,
+                  borderRadius:
+                      BorderRadius.circular(AppColors.radius),
+                ),
+                child: Text(
+                  '$_count',
+                  style: AppTextStyles.label.copyWith(
+                    color: AppColors.white,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
